@@ -48,11 +48,27 @@
 
 ## Task 5: Environment Variable and `Set-UID` Programs
 
-> After creating the code in the ‘task5.c’ file, compile it, define the property as root and make it a Set-UID program, in addition to creating three environment variables (PATH=/usr/bin, LD_LIBRARY_PATH=/home/seed/FSI, X=this), when running the program, we observed that all the variables created appear in the child process, except for the variable LD_
+> After creating the code in the ‘task5.c’ file, compile it, define the property as root and make it a Set-UID program, in addition to creating three environment variables (PATH=/usr/bin, LD_LIBRARY_PATH=/home/seed/FSI, X=fsi_rules), when running the program, we observed that all the variables created appear in the child process, except for the variable LD_
 
 ![task5_img1](./uploads/lb4_tsk5_1.png)
 
 > Screen capture environment variables demonstrated by printenv, which include LD_LIBRARY_PATH:
 
 ![task5_img2](./uploads/lb4_tsk5_2.png)
+
+## Task 6: The PATH Environment Variable and `Set-UID` Programs
+
+> To accomplish this task, we started by creating both files we are going to need, `task6.c`, a code that will run the `ls` command, and `attack`, a code that will indicate whether the process has root access or not
+
+![task6_img1](./uploads/lb4_tsk6_1.png)
+
+![task6_img2](./uploads/lb4_tsk6_2.png)
+
+> We then started by modifying the PATH environment variable to include the directory where we created the files as the first location to search for the requested command. We compile the two files into `task6` and `ls` respectively, and prepare the `task6` to be a Set-UID program with root privileges and run it.
+
+![task6_img3](./uploads/lb4_tsk6_3.png)
+
+> However, if we run the command provided in the statement ($ sudo ln -sf /bin/zsh /bin/sh), the safety mechanism of the ‘sh’ is circumvented. Therefore, when running the program again, the ‘printf’ informs that the process has root permissions
+
+![task6_img4](./uploads/lb4_tsk6_4.png)
 
