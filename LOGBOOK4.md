@@ -72,3 +72,20 @@
 
 ![task6_img4](./uploads/lb4_tsk6_4.png)
 
+## Task 8: Invoking External Programs Using `system()` versus `execve()`
+
+> For this task, we first created a `protected.txt` file that will serve as our demonstration file, to show the difference of using the `system()` opposing to the `execve()` in Set-UID programms.
+
+![task8_img1](./uploads/lb4_tsk8_1.png)
+
+> After that, we compiled the two version of the `catall.c` code, one that uses the `system()` and the other that uses `execve()`
+
+![task8_img2](./uploads/lb4_tsk8_2.png)
+
+> Now we can start checking the attack. We ran the `catall_sys` to show the contents of the `protect.txt` and then we attack it by removing it, which achieves, eliminating the `protect.txt` file.
+
+![task8_img3](./uploads/lb4_tsk8_3.png)
+
+> We recreate the file, and then ran the `catall_exec` to show the contents of the file in the same way and ran it again with the same attack to remove it, but this time doesn't work, showing that the use of `execve()` it's safer than `system()`.
+
+![taks8_img4](./uploads/lb4_tsk8_4.png)
