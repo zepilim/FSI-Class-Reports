@@ -89,3 +89,64 @@
 > We recreate the file, and then ran the `catall_exec` to show the contents of the file in the same way and ran it again with the same attack to remove it, but this time doesn't work, showing that the use of `execve()` it's safer than `system()`.
 
 ![taks8_img4](./uploads/lb4_tsk8_4.png)
+
+## Task 9: Capability Leaking
+
+For this task, we compile and ran the `cap_leak.c`, made the executable owned by root and setuid, created the target file `/etc/zzz` (root, 0644) and demonstrated that a normal user can write by exploiting *capability leaking*. Evidence is provided as terminal screenshots and command outputs below.
+
+**1. Environment Setup**
+
+> Compile and prepare the setuid binary:
+
+![task9_img1](./uploads/lb4_tsk9_1.png)
+
+> Create the target file `/etc/zzz` (root-owned, 0644):
+
+![task9_img2](./uploads/lb4_tsk9_2.png)
+
+**2. Evidence of execution**
+
+> Run the program as an unprivileged user:
+
+![task9_img3](./uploads/lb4_tsk9_3.png)
+
+> Write through the inherited file descriptor:
+
+![task9_img4](./uploads/lb4_tsk9_4.png)
+
+> Verify `/etc/zzz` content:
+
+![task9_img5](./uploads/lb4_tsk9_5.png)
+
+**3. Technical explanation**
+
+- The program opens `/etc/zzz` while running with root privileges, the kernel authorizes the `open()` and creates a `file description` that allows writing. The program then calls `setuid(getuid())` to drop privileges, but the already-open file descriptor (fd) remains open. Next the program `execve()`s `/bin/sh`, and because the FD has not been marked `close-on-exec`, the shell inherits it. Even though the effective UID is now the unprivileged user, writes via that inherited FD succeed because permission checks were done at `open()` time.\
+The *capability leaking* means that resources acquired while privileged remain usable after the process drops UID if they are not explicitly removed or closed.
+
+* The privileged resource is the **file descriptor** returned by `open("/etc/zzz", O_RDWR | O_APPEND)` printed as `fd is 3`.
+
++ Opening the file while privileged binds the process to a kernel-level `file description` that encodes allowed operations. Because the program neither closes that FD nor marks it `close-on-exec` (via `O_CLOEXEC` or `fcntl(FD_CLOEXEC)`), the FD survives `setuid()` and `execve()` and is available in the subsequently spawned shell — enabling write operations despite the UID downgrade.
+
+**4. Mitigation**
+
+1. Do not open privileged files before dropping privileges. 
+
+2. Close privileged file descriptors before calling setuid(), or close everything not strictly needed.
+
+3. Clear capabilities explicitly (libcap `cap_set_proc()` / `cap_clear()` or appropriate `prctl(PR_SET_KEEPCAPS, 0)` calls) before dropping privileges.
+
+4. Design to avoid setuid when possible.
+
+5. Minimize privileged code path, perform audits and tests for leaked handles.
+
+- Limit the amount of code run as root.
+
+* Explicitly manage file descriptors and capabilities.
+
++ Use `O_CLOEXEC` and check for inherited FDs.
+
+- Prefer `execve()` with controlled arguments over `system()`.
+
+**5. Conclusion**
+
+This exercise demonstrates concretely that privileges in Unix-like systems are not limited to user IDs: any resource granted while a process is privileged (here, an open file descriptor to `/etc/zzz`) acts as a privileged handle that can survive a UID downgrade. In the cap_leak example, `open()` was authorized while EUID==0, producing a kernel `file description` that permits writes; because the descriptor was neither closed nor marked `close-on-exec`, it was inherited by the shell after `setuid(getuid())` and `execve()`, allowing an unprivileged user to append to a root-owned file.
