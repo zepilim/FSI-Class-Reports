@@ -27,4 +27,3 @@ Compile the stack-L1
 ![task2_img3](./uploads/lb5_tsk2_3.png)
 
 ## Task 3: Launching Attack on 32-bit Program
-
