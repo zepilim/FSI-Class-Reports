@@ -27,3 +27,66 @@ Compile the stack-L1
 ![task2_img3](./uploads/lb5_tsk2_3.png)
 
 ## Task 3: Launching Attack on 32-bit Program
+
+### Investigation with GDB
+
+We started by creating an empty badfile and then debugging the program to find critical memory addresses:
+
+![task3_img1](./uploads/lb5_tsk3_1.png)
+
+Then we ran the program first to confirm it works and returns properly:
+
+![task3_img2](./uploads/lb5_tsk3_2.png)
+
+Next, we started debugging with GDB. We set the environment to match the actual execution environment (as explained in the guide) and set a breakpoint at the bof function:
+
+![task3_img3](./uploads/lb5_tsk3_3.png)
+
+After the breakpoint was hit, we executed next to move past the function prologue (so that ebp points to the current stack frame):
+
+![task3_img4](./uploads/lb5_tsk3_4.png)
+
+Now we can extract the critical memory addresses:
+
+![task3_img5](./uploads/lb5_tsk3_5.png)
+
+### Calculating the Attack Parameters
+
+From the GDB investigation, we obtained:
+
+- ebp: `0xffffcae8`
+- buffer address: `0xffffca7c`
+
+We calculated the following values for our exploit:
+
+1. **offset** (location of return address relative to buffer start):
+
+    - Formula: `ebp - buffer_address + 4`
+    - Calculation: `0xffffcae8 - 0xffffca7c + 4 = 108 + 4 = 112`
+    - The `+4` accounts for the saved ebp (4 bytes), placing us at the saved return address
+
+
+2. **ret** (new return address pointing to our shellcode):
+
+    - Formula: `buffer_address + offset_to_shellcode`
+    - We chose: `ret = 0xffffcae8 + 400`
+    - This points well into the NOP sled region where our shellcode will be
+    - Result: `ret = 0xffffcc70` (approximately, the exact value used was `0xffffcae8 + 400`)
+
+
+3. **start** (where to place shellcode in the 517-byte payload):
+
+    - We placed it near the end: `start = 517 - len(shellcode)`
+    - This ensures the shellcode is in a safe region after the overflow
+
+### Exploit Implementation
+
+We modified `exploit.py` with the values calculated above:
+
+![task3_img6](./uploads/lb5_tsk3_6.png)
+
+### Successful Attack
+
+After running the exploit script and executing the vulnerable program, we successfully obtained a root shell:
+
+![task3_img7](./uploads/lb5_tsk3_7.png)
