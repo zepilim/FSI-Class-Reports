@@ -30,7 +30,7 @@ Compile the stack-L1
 
 ### Investigation with GDB
 
-We started by creating an empty badfile and then debugging the program to find critical memory addresses:
+We started by creating an empty `badfile` and then debugging the program to find critical memory addresses:
 
 ![task3_img1](./uploads/lb5_tsk3_1.png)
 
@@ -38,11 +38,11 @@ Then we ran the program first to confirm it works and returns properly:
 
 ![task3_img2](./uploads/lb5_tsk3_2.png)
 
-Next, we started debugging with GDB. We set the environment to match the actual execution environment (as explained in the guide) and set a breakpoint at the bof function:
+Next, we started debugging with GDB. We set the environment to match the actual execution environment (as explained in the guide) and set a breakpoint at the `bof` function:
 
 ![task3_img3](./uploads/lb5_tsk3_3.png)
 
-After the breakpoint was hit, we executed next to move past the function prologue (so that ebp points to the current stack frame):
+After the breakpoint was hit, we executed `next` to move past the function prologue (so that `ebp` points to the current stack frame):
 
 ![task3_img4](./uploads/lb5_tsk3_4.png)
 
@@ -90,3 +90,4 @@ We modified `exploit.py` with the values calculated above:
 After running the exploit script and executing the vulnerable program, we successfully obtained a root shell:
 
 ![task3_img7](./uploads/lb5_tsk3_7.png)
+
