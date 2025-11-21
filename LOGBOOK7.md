@@ -20,7 +20,7 @@ When was up, we accessed the Elgg instance through
 
 
 The goal of this task was to insert JavaScript into an Elgg user profile so that a popup appears whenever someone views it.
-After logging in with Sami (sami/seedsami), we edited the About Me section and switched to the HTML view.
+After logging in with Samy (samy/seedsamy), we edited the About Me section and switched to the HTML view.
 
 We inserted the following script:
 
@@ -28,14 +28,14 @@ We inserted the following script:
 
 ![task1_img1](./uploads/lb7_tsk1_1.png)
 
-When another user visited Alice’s profile, the browser executed the injected script and displayed the expected alert message.
+When another user visited Samy’s profile, the browser executed the injected script and displayed the expected alert message.
 
 ![task1_img2](./uploads/lb7_tsk1_2.png)
 
 ## Task 2: Posting a Malicious Message to Display Cookies
 
 The second task extends Task 1 by accessing the victim’s cookies.
-Again inside the About Me section of Sami’s profile, we added the following snippet:
+Again inside the About Me section of Samy’s profile, we added the following snippet:
 
 `<script>alert(document.cookie);</script>`
 
