@@ -72,7 +72,7 @@ When a different user visited Samy’s profile, we successfully received their c
 
 This task consists of performing a more advanced XSS attack: forcing any visitor of Samy’s profile to send a friend request to Samy without the user clicking anything.
 
-Logged in as any user, we visited **Samy**'s profile, clicked “**Add Friend**”, and inspected the request using **HTTP Header Live / browser dev tool**s.
+Logged in as any user, we visited **Samy**'s profile, clicked “**Add Friend**”, and inspected the request using **HTTP Header Live / browser dev tools**.
 
 The captured URL looked similar to:
 
