@@ -72,7 +72,7 @@ When a different user visited Samy’s profile, we successfully received their c
 
 This task consists of performing a more advanced XSS attack: forcing any visitor of Samy’s profile to send a friend request to Samy without the user clicking anything.
 
-Logged in as any user, we visited Samy's profile, clicked “Add Friend”, and inspected the request using HTTP Header Live / browser dev tools.
+Logged in as any user, we visited **Samy**'s profile, clicked “**Add Friend**”, and inspected the request using **HTTP Header Live / browser dev tool**s.
 
 The captured URL looked similar to:
 
@@ -111,7 +111,7 @@ The parameters `__elgg_ts` and `__elgg_token` are components of Elgg's CSRF prot
 They are necessary because Elgg denies any action request (`/action/...`) lacking valid security tokens.
 
 ### Question 1.2
-Indeed, the assault could still occur, but it would be significantly more difficult.
+Indeed, the assault could still occur, but it would be **significantly more difficult**.
 If Elgg solely offered the visual Editor mode, the editor would sanitize or enclose the input in extra HTML tags (like `<p>`, `<span>` ) that frequently disrupt inline scripts.
 
 Nevertheless, different methods might still enable an attack, including:
@@ -122,7 +122,7 @@ Nevertheless, different methods might still enable an attack, including:
 
 ### Question 2
 This qualifies as a Stored XSS attack due to:
-- The harmful JavaScript is stored in the user's profile.
+- The harmful JavaScript is **stored in the user's profile**.
 - It stays saved in the database and continues to exist over time.
 - It runs automatically each time another user accesses the compromised profile.
 - The attacker does not need to engage further after the payload has been injected.
