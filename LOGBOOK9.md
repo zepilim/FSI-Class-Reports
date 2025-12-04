@@ -79,3 +79,63 @@ As predicted, the corruption has affected the entire block containing the corrup
 ![task5_img9](./uploads/lb9_tsk5_9.png)
 
 As predicted, only the corresponding byte in the plaintext is affected by the corruption.
+
+## Challenge
+
+For the challenge, we decided to implement a Python script that would help use the Vigenère cipher to decrypt the message `N516MHZIFBN5OEDSVKGIY9WD7T4MD9YBP6MJDWDPY0WFOF2MAOXBWDGNX6GPH62D8K3Q4FFA4AOHZIF8T7MFTTCZVMIW66TTCLK9JBP2O1W09JZ3LF90WZ39FXZ2DIBW5DJ9QK9Z7IF8YSS6OMWXGRJ9J27P01KON4MLCJ`.
+
+![challenge_img1](./uploads/lb9_tskD_1.png)
+
+```
+python
+
+def decrypt_vigenere(ciphertext, key):
+    ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    plaintext = []
+    key_length = len(key)
+    
+    for i, char in enumerate(ciphertext):
+        cipher_index = ALPHABET.index(char)
+        key_char = key[i % key_length]
+        key_index = ALPHABET.index(key_char)
+        plain_index = (cipher_index - key_index) % 36
+        plaintext.append(ALPHABET[plain_index])
+    
+    return ''.join(plaintext)
+
+ciphertext = "N516MHZIFBN5OEDSVKGIY9WD7T4MD9YBP6MJDWDPY0WFOF2MAOXBWD>
+
+key = "FSI25"
+
+plaintext = decrypt_vigenere(ciphertext, key)
+
+print(f"Decrypted: {plaintext}")
+print()
+print("="*70)
+print("Resposta à pergunta: 'O que deve acontecer aos gatos gordos?'")
+print("="*70)
+
+```
+
+To find the `key`, we use the hint given in the challenge, which is `Fundamentos de Segurança Informática`. By knowing that the key length is 5, we extract the first letters of each word in the hint `FSI**`, and then we need to find the last two characters. After some trials, we find that the key is `FSI25`.
+
+We then run the script to obtain the decrypted message.
+
+![challenge_img2](./uploads/lb9_tskD_2.png)
+
+And the decrypted message is: `INTERCHANGINGMINDCONTROLCOMELETTHEREVOLUTIONTAKEITSTOLLIFYOUCOULDFLICKASWITCHANDOPENYOUR3RDEYEYOUDSEETHATWESHOULDNEVERBEAFRAIDTODIERISEUPANDTAKETHEPOWERBACKITSTIMETHE`
+
+But the message is not readable, so we separate it into words to understand it better: 
+
+```
+Interchanging mind control
+come let the revolution take its toll 
+if you could flick a switch and open your 3rd eye 
+you d see that we should never be afraid to die 
+
+Rise up and take the power back 
+its time the
+
+```
+
+This message is the lyrics to the song from Muse - Uprising. And by following the lyrics, finally we answer the question: "O que deve acontecer aos gatos gordos?" and it is: `fat cats had a heart attack`.
